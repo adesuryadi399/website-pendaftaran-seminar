@@ -104,7 +104,7 @@ Tambahkan screenshot asli dari website ke folder `screenshots/`, kemudian sesuai
 
 Video tutorial berisi penjelasan struktur project, fungsi setiap halaman, cara menjalankan website, demonstrasi pendaftaran peserta, validasi email, penyimpanan data, serta proses menghapus data peserta.
 
-**Tautan Video Tutorial:** `[Masukkan tautan Google Drive atau YouTube di sini]`
+**Tautan Video Tutorial:(https://drive.google.com/drive/folders/1-wAV9bATnd8SK6PVOuZWB9UXPshmOvVt?usp=sharing)
 
 Pastikan akses tautan video telah diatur agar dosen dapat menonton.
 

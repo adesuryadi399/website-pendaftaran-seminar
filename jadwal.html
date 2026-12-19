@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jadwal | Seminar TI 2026</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<script>
+    (function () {
+        const KEY = 'pesertaSeminarTI2026';
+        let sudahRegistrasi = false;
+        try {
+            const data = JSON.parse(localStorage.getItem(KEY)) || [];
+            sudahRegistrasi = data.length > 0;
+        } catch (e) {}
+
+        if (!sudahRegistrasi) {
+            alert('Silakan registrasi terlebih dahulu untuk mengakses halaman ini.');
+            window.location.href = 'registrasi.html';
+        }
+    })();
+</script>
+<body>
+<header>
+    <div class="container navbar">
+        <a class="brand" href="index.html">SEMINAR <span>TI 2026</span></a>
+        <nav aria-label="Navigasi utama">
+            <a href="index.html">Home</a>
+            <a href="pembicara.html">Pembicara</a>
+            <a class="active" href="jadwal.html">Jadwal</a>
+            <a href="dokumentasi.html">Dokumentasi</a>
+            <a href="registrasi.html">Registrasi</a>
+        </nav>
+    </div>
+</header>
+
+<main>
+    <section class="page-banner">
+        <div class="container">
+            <h1>Jadwal Seminar</h1>
+            <p>Daftar materi, pembicara, hari, dan jam pelaksanaan seminar.</p>
+        </div>
+    </section>
+
+    <section class="content-section">
+        <div class="container">
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th rowspan="2">No</th>
+                            <th rowspan="2">Materi</th>
+                            <th rowspan="2">Pembicara</th>
+                            <th colspan="2">Jadwal</th>
+                        </tr>
+                        <tr>
+                            <th>Hari</th>
+                            <th>Jam</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td>Pengenalan Web Development</td>
+                            <td>Andi Saputra, M.Kom.</td>
+                            <td>Senin</td>
+                            <td>08.00–09.30</td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td>HTML untuk Pemula</td>
+                            <td>Budi Santoso, M.Kom.</td>
+                            <td>Senin</td>
+                            <td>09.30–11.00</td>
+                        </tr>
+                        <tr>
+                            <td>3</td>
+                            <td>Pengenalan CSS</td>
+                            <td>Siti Rahma, M.Kom.</td>
+                            <td>Selasa</td>
+                            <td>08.00–09.30</td>
+                        </tr>
+                        <tr>
+                            <td>4</td>
+                            <td>Web Design Dasar</td>
+                            <td>Dedi Kurniawan, M.Kom.</td>
+                            <td>Selasa</td>
+                            <td>09.30–11.00</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="form-note">Catatan: Pastikan peserta hadir sebelum sesi dimulai.</p>
+        </div>
+    </section>
+</main>
+<footer><div class="container">© 2026 Seminar Teknologi Informasi.</div></footer>
+</body>
+</html>

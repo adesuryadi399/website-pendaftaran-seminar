@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pembicara | Seminar TI 2026</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<script>
+    (function () {
+        const KEY = 'pesertaSeminarTI2026';
+        let sudahRegistrasi = false;
+        try {
+            const data = JSON.parse(localStorage.getItem(KEY)) || [];
+            sudahRegistrasi = data.length > 0;
+        } catch (e) {}
+
+        if (!sudahRegistrasi) {
+            alert('Silakan registrasi terlebih dahulu untuk mengakses halaman ini.');
+            window.location.href = 'registrasi.html';
+        }
+    })();
+</script>
+<body>
+<header>
+    <div class="container navbar">
+        <a class="brand" href="index.html">SEMINAR <span>TI 2026</span></a>
+        <nav aria-label="Navigasi utama">
+            <a href="index.html">Home</a>
+            <a class="active" href="pembicara.html">Pembicara</a>
+            <a href="jadwal.html">Jadwal</a>
+            <a href="dokumentasi.html">Dokumentasi</a>
+            <a href="registrasi.html">Registrasi</a>
+        </nav>
+    </div>
+</header>
+
+<main>
+    <section class="page-banner">
+        <div class="container">
+            <h1>Pembicara Seminar</h1>
+            <p>Kenali para pemateri dan topik yang akan dibahas.</p>
+        </div>
+    </section>
+
+    
+<section class="content-section">
+    <div class="container">
+        <div class="cards">
+
+            <article class="card speaker-card">
+                <img
+                    class="speaker-photo"
+                    src="assets/pemateri/dayat2.jpeg"
+                    alt="Foto Andi Saputra">
+                <h3>Andi Saputra, M.Kom.</h3>
+                <p><strong>Bidang:</strong> Web Development</p>
+                <p>Membahas pengenalan pengembangan website dan dasar-dasar membangun halaman web.</p>
+                <span class="tag">Web Development</span>
+                <span class="tag">HTML</span>
+            </article>
+
+            <article class="card speaker-card">
+                <img
+                    class="speaker-photo"
+                    src="assets/pemateri/dayat 1.jpeg"
+                    alt="Foto Budi Santoso">
+                <h3>Budi Santoso, M.Kom.</h3>
+                <p><strong>Bidang:</strong> Pemrograman Web</p>
+                <p>Mengenalkan struktur HTML dan cara menyusun konten website untuk pemula.</p>
+                <span class="tag">HTML</span>
+                <span class="tag">Pemula</span>
+            </article>
+
+            <article class="card speaker-card">
+                <img
+                    class="speaker-photo"
+                    src="assets/pemateri/sri 1.jpeg"
+                    alt="Foto Siti Rahma">
+                <h3>Siti Rahma, M.Kom.</h3>
+                <p><strong>Bidang:</strong> Front-End Development</p>
+                <p>Menjelaskan dasar CSS untuk mengatur warna, tipografi, dan tampilan halaman web.</p>
+                <span class="tag">CSS</span>
+                <span class="tag">Front-End</span>
+            </article>
+
+            <article class="card speaker-card">
+                <img
+                    class="speaker-photo"
+                    src="assets/pemateri/ades2.jfif"
+                    alt="Foto Dedi Kurniawan">
+                <h3>Dedi Kurniawan, M.Kom.</h3>
+                <p><strong>Bidang:</strong> Web Design</p>
+                <p>Membahas prinsip desain website agar tampak menarik, rapi, dan mudah digunakan.</p>
+                <span class="tag">Web Design</span>
+                <span class="tag">UI</span>
+            </article>
+
+        </div>
+    </div>
+</section>
+
+</main>
+<footer><div class="container">© 2026 Seminar Teknologi Informasi.</div></footer>
+</body>
+</html>

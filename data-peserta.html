@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Peserta | Seminar TI 2026</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+    <div class="container navbar">
+        <a class="brand" href="index.html">SEMINAR <span>TI 2026</span></a>
+        <nav aria-label="Navigasi utama">
+            <a href="index.html">Home</a>
+            <a href="pembicara.html">Pembicara</a>
+            <a href="jadwal.html">Jadwal</a>
+            <a href="dokumentasi.html">Dokumentasi</a>
+            <a href="registrasi.html">Registrasi</a>
+            <a class="active" href="data-peserta.html">Data Peserta</a>
+        </nav>
+    </div>
+</header>
+
+<main>
+    <section class="page-banner">
+        <div class="container">
+            <h1>Data Peserta Terdaftar</h1>
+            <p>Daftar peserta yang telah mendaftar Seminar Teknologi Informasi 2026.</p>
+        </div>
+    </section>
+
+    <section class="content-section">
+        <div class="container">
+            <div class="table-card">
+                <table id="tabelPeserta">
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>Nama</th>
+                            <th>Email</th>
+                            <th>NIM</th>
+                            <th>Program Studi</th>
+                            <th>Materi</th>
+                            <th>Alasan</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbodyPeserta"></tbody>
+                </table>
+                <p id="pesanKosong" class="empty-state" style="display:none;">
+                    Belum ada peserta yang terdaftar.
+                </p>
+            </div>
+            <a class="button" href="registrasi.html">+ Tambah Peserta Baru</a>
+        </div>
+    </section>
+</main>
+
+<footer><div class="container">© 2026 Seminar Teknologi Informasi.</div></footer>
+
+<script>
+    const KEY = 'pesertaSeminarTI2026';
+
+    function ambilData() {
+        try {
+            return JSON.parse(localStorage.getItem(KEY)) || [];
+        } catch (e) {
+            return [];
+        }
+    }
+
+    function simpanData(data) {
+        localStorage.setItem(KEY, JSON.stringify(data));
+    }
+
+    function renderTabel() {
+        const data = ambilData();
+        const tbody = document.getElementById('tbodyPeserta');
+        const pesanKosong = document.getElementById('pesanKosong');
+        tbody.innerHTML = '';
+
+        if (data.length === 0) {
+            pesanKosong.style.display = 'block';
+            return;
+        }
+        pesanKosong.style.display = 'none';
+
+        data.forEach((p, i) => {
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+                <td>${i + 1}</td>
+                <td>${p.nama}</td>
+                <td>${p.email}</td>
+                <td>${p.nim}</td>
+                <td>${p.prodi}</td>
+                <td>${p.materi}</td>
+                <td>${p.alasan || '-'}</td>
+                <td><button class="button-hapus" data-index="${i}">Hapus</button></td>
+            `;
+            tbody.appendChild(tr);
+        });
+
+        document.querySelectorAll('.button-hapus').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const index = parseInt(btn.dataset.index);
+                const dataBaru = ambilData();
+                dataBaru.splice(index, 1);
+                simpanData(dataBaru);
+                renderTabel();
+            });
+        });
+    }
+
+    renderTabel();
+</script>
+</body>
+</html>

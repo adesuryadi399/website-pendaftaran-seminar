@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registrasi | Seminar TI 2026</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+    <div class="container navbar">
+        <a class="brand" href="index.html">SEMINAR <span>TI 2026</span></a>
+        <nav aria-label="Navigasi utama">
+            <a href="index.html">Home</a>
+            <a href="pembicara.html">Pembicara</a>
+            <a href="jadwal.html">Jadwal</a>
+            <a href="dokumentasi.html">Dokumentasi</a>
+            <a class="active" href="registrasi.html">Registrasi</a>
+        </nav>
+    </div>
+</header>
+
+<main>
+    <section class="page-banner">
+        <div class="container">
+            <h1>Registrasi Peserta</h1>
+            <p>Isi formulir berikut untuk mendaftar Seminar Teknologi Informasi 2026.</p>
+        </div>
+    </section>
+
+    <section class="content-section">
+        <div class="container">
+            <form class="form-card elegant-form" id="formRegistrasi">
+                <div class="form-header">
+                    <span class="form-badge">Pendaftaran</span>
+                    <h2>Formulir Peserta</h2>
+                    <p>Lengkapi data di bawah ini dengan benar.</p>
+                </div>
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="nama">Nama lengkap</label>
+                        <input type="text" id="nama" name="nama" placeholder="Masukkan nama lengkap" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Alamat email</label>
+                        <input type="email" id="email" name="email" placeholder="nama@email.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="nim">NIM / Nomor mahasiswa</label>
+                        <input type="text" id="nim" name="nim" placeholder="Masukkan NIM" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="prodi">Program studi</label>
+                        <input type="text" id="prodi" name="prodi" placeholder="Contoh: Sistem Informasi" required>
+                    </div>
+                    <div class="form-group form-full">
+                        <label for="materi">Materi pilihan</label>
+                        <select id="materi" name="materi" required>
+                            <option value="">-- Pilih materi --</option>
+                            <option>Pengenalan Web Development</option>
+                            <option>HTML untuk Pemula</option>
+                            <option>Pengenalan CSS</option>
+                            <option>Web Design Dasar</option>
+                            <option>Semua materi</option>
+                        </select>
+                    </div>
+                    <div class="form-group form-full">
+                        <label for="alasan">Alasan mengikuti seminar <span class="optional">(opsional)</span></label>
+                        <textarea id="alasan" name="alasan" rows="4" placeholder="Tuliskan alasan Anda..."></textarea>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button class="button button-primary" type="submit">Kirim Pendaftaran</button>
+                    <p class="form-note"></p>
+                </div>
+            </form>
+        </div>
+    </section>
+</main>
+
+<footer><div class="container">© 2026 Seminar Teknologi Informasi.</div></footer>
+
+<script>
+    const KEY = 'pesertaSeminarTI2026';
+
+    document.getElementById('formRegistrasi').addEventListener('submit', function (e) {
+        e.preventDefault();
+
+        const peserta = {
+            nama: document.getElementById('nama').value.trim(),
+            email: document.getElementById('email').value.trim(),
+            nim: document.getElementById('nim').value.trim(),
+            prodi: document.getElementById('prodi').value.trim(),
+            materi: document.getElementById('materi').value,
+            alasan: document.getElementById('alasan').value.trim()
+        };
+
+        let data = [];
+        try {
+            data = JSON.parse(localStorage.getItem(KEY)) || [];
+        } catch (err) {
+            data = [];
+        }
+
+        if (data.some(p => p.email.toLowerCase() === peserta.email.toLowerCase())) {
+            alert('Email ini sudah terdaftar. Gunakan email lain.');
+            return;
+        }
+
+        data.push(peserta);
+        localStorage.setItem(KEY, JSON.stringify(data));
+
+        alert('Registrasi berhasil! Data Anda tersimpan.');
+        window.location.href = 'data-peserta.html';
+    });
+</script>
+</body>
+</html>
